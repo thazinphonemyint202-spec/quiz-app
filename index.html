@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="css/fontawesome.min.css">
+
+    <style>
+        body {
+            background: rgb(197, 187, 173);
+        }
+
+        .box {
+            position: relative;
+            width: 100%;
+            height: 5px;
+            border: 1px solid rgb(234, 184, 234);
+            background-color: rgb(185, 138, 185);
+
+        }
+
+        #go {
+            position: absolute;
+            width: 1px;
+            height: 4px;
+            border: 0;
+            background-color: rgb(123, 26, 213);
+            transition: 0.3s;
+        }
+
+
+
+        .head i {
+            margin: 0 5px;
+            border: 1px solid grey;
+            background: skyblue;
+            font-size: large;
+            padding: 2px 2px;
+            border-radius: 2px;
+        }
+
+        p {
+            font-size: 1.7em;
+        }
+
+
+        button {
+            width: 200px;
+
+        }
+
+        .next {
+            width: 300px;
+            height: 50px;
+            background-color: rgb(39, 136, 178);
+            border-radius: 5px;
+            margin: 100px 400px;
+        }
+
+        .next:hover {
+            background-color: rgb(103, 98, 98);
+        }
+
+        #q1 {
+            display: block;
+        }
+
+        #q2 {
+            display: none;
+        }
+
+        #q3 {
+            display: none;
+        }
+
+        #q4 {
+            display: none;
+        }
+
+        #q5 {
+            display: none;
+        }
+
+        .result-box {
+            display: none;
+        }
+
+        #result-tittle {
+            text-align: center;
+            margin-top: 30px;
+            color: #9f2121;
+        }
+
+        .line {
+            margin-top: 30px;
+            margin-left: 35%;
+            width: 400px;
+            height: 1px;
+            border: 1px solid blueviolet;
+
+        }
+
+        .phrase {
+            text-align: center;
+            color: #9f2121;
+        }
+
+        .circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 200px;
+            border: 10px solid navy;
+            background-color: aqua;
+            margin-left: 40%;
+
+        }
+
+        .end {
+            margin-left: 40%;
+        }
+
+        .scoreDisplay {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: black;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .commend {
+            color: #9f2121;
+            margin-left: 40%;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="question-box">
+        <div class="container">
+            <div class="d-flex justify-content-between">
+                <p class="head"><i class="fa-solid fa-chevron-left"></i>
+                    <b>Attitude Test</b>
+                </p>
+                <p id="time">01:00</p>
+            </div>
+        </div>
+        <div class="box">
+            <div id="go"></div>
+        </div>
+        <div class="container mt-4 mx-3 mb-5" id="q1">
+            <p>Question 1 of 5</p>
+            <p class="mb-2"><b>Which is the largest ocean in the world?</b></p>
+            <ul class="list-group">
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5"
+                    data-result="true">
+                    <label><input class="mt-0 me-2" type="radio" name="answer">(A)Atalantic
+                        Ocean</label></button>
+                <button class="btn btn-primary d-flex align-items-center flex-nowrap py-2 mb-3 answer-button">
+                    <label><input class="mt-0 me-2" type="radio" name="answer">(B)Indian Ocean</label></button>
+                <button class="btn btn-primary  d-flex align-items-center flex-nowrap py-2 mb-5 answer-button">
+                    <label><input class="mt-0 me-2" type="radio" name="answer">(C)Pacific Ocean</label></button>
+            </ul>
+            <button class="next border-0" onclick="next()">Next -></button>
+        </div>
+
+        <div class="container mt-4 mx-3 mb-5" id="q2">
+            <p>Question 2 of 5</p>
+            <p class="mb-2"><b>Which Planet is known as the "Red Planet"?</b></p>
+            <ul class="list-group">
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5">
+                    <label><input class="mt-0 me-2" type="radio" name="answer2">(A)Venus</label></button>
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3"
+                    data-result="true">
+                    <label><input class="mt-0 me-2" type="radio" name="answer2">(B)Mars</label></button>
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-5">
+                    <label><input class="mt-0 me-2" type="radio" name="answer2">(C)Jupiter</label></button>
+            </ul>
+            <button class="next border-0" onclick="next()">Next -></button>
+        </div>
+
+        <div class="container mt-4 mx-3 mb-5" id="q3">
+            <p>Question 3 of 5</p>
+            <p class="mb-2"><b>What is the name of the tallest animal in the world?</b></p>
+            <ul class="list-group">
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5">
+                    <label><input class="mt-0 me-2" type="radio" name="answer3">(A)Elephant</label></button>
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3"
+                    data-result="true">
+                    <label><input class="mt-0 me-2" type="radio" name="answer3">(B)Giraffe</label></button>
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-5">
+                    <label><input class="mt-0 me-2" type="radio" name="answer3">(C)Camel</label></button>
+            </ul>
+            <button class="next border-0" onclick="next()">Next -></button>
+        </div>
+
+        <div class="container mt-4 mx-3 mb-5" id="q4">
+            <p>Question 4 of 5</p>
+            <p class="mb-2"><b>How many color are there in a rainbow?</b></p>
+            <ul class="list-group">
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5">
+                    <label><input class="mt-0 me-2" type="radio" name="answer4">(A)5</label></button>
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3">
+                    <label><input class="mt-0 me-2" type="radio" name="answer4">(B)6</label></button>
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-5"
+                    data-result="true">
+                    <label><input class="mt-0 me-2" type="radio" name="answer4">(C)7</label></button>
+            </ul>
+            <button class="next border-0" onclick="next()">Next -></button>
+        </div>
+
+        <div class="container mt-4 mx-3 mb-5" id="q5">
+            <p>Question 5 of 5</p>
+            <p class="mb-2"><b>Which language is the most spoken as a first language in the world?</b></p>
+            <ul class="list-group">
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5"
+                    data-result="true">
+                    <label><input class="mt-0 me-2" type="radio" name="answer5">(A)Madrin Chinese</label></button>
+                <button class="btn btn-primary  answer-button d-flex align-items-center flex-nowrap py-2 mb-3">
+                    <label><input class="mt-0 me-2" type="radio" name="answer5">(B)Spanish</label></button>
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-5">
+                    <label><input class="mt-0 me-2" type="radio" name="answer5">(C)English</label></button>
+            </ul>
+            <button class="next border-0" onclick="next()">Next -></button>
+        </div>
+    </div>
+    </div>
+
+    <div class="result-box container">
+        <img src="photo.png" alt="">
+        <h1 id="result-tittle">Congratulations!</h1>
+        <div class="line"></div>
+        <p class="phrase mt-4">You've finished the challenge!<br> Your final score is ready below. <br><br> Your quiz
+            score is:</p>
+        <div class="circle mt-4">
+            <div class="scoreDisplay"></div>
+        </div>
+        <p class="commend mt-4"></p>
+        <button class=" btn btn-success mt-5 end">Finish</button>
+    </div>
+    <script>
+
+
+        var q = 1;
+        function next() {
+            document.querySelector("#q" + q).style.display = "none";
+            q++;
+            if (q < 6)
+                document.querySelector("#q" + q).style.display = "block";
+            countDown.innerText = "01:00";
+            start();
+            if (q > 5)
+                document.querySelector(".question-box").style.display = "none";
+            document.querySelector(".result-box").style.display = "block";
+
+            result();
+
+
+        }
+        let score = 0;
+        let buttons = document.querySelectorAll('.answer-button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                let isCorrect = e.currentTarget.dataset.result === "true";
+                if (isCorrect) {
+                    btn.style.backgroundColor = "green";
+                    score++;
+                } else {
+                    btn.style.backgroundColor = "red";
+                }
+                let parent = e.currentTarget.parentElement;
+                let allBtn = parent.querySelectorAll(".answer-button");
+                allBtn.forEach(oneBtn => {
+                    oneBtn.disabled = true;
+                })
+            })
+        })
+        let resultPaper = document.querySelector(".scoreDisplay");
+        function result() {
+            let answer = (score / 5) * 100;
+            resultPaper.innerText = answer + "%";
+            if (answer >= 40) {
+                document.querySelector(".commend").innerText = "You passed the exam!";
+            } else {
+                document.querySelector(".commend").innerText = "You failed the exam!!";
+            }
+        }
+
+
+        let currentProgress = 0;
+        let progressBar = document.querySelector("#go");
+        let nextBtn = document.querySelectorAll(".next");
+        nextBtn.forEach((b) => {
+            b.addEventListener("click", (e) => {
+                if (currentProgress < 100) {
+                    currentProgress += 20;
+                    progressBar.style.width = currentProgress + "%";
+
+                }
+            })
+        })
+        let totalTime = 60;
+        let countDown = document.querySelector("#time");
+        let interval = setInterval(move, 1000);
+        function move() {
+
+            totalTime--;
+            let minutes = Math.floor(totalTime / 60);
+            let seconds = totalTime % 60;
+            let minSec = (minutes <= 0 ? "0" + minutes : minutes) + ":" + (seconds < 10 ? "0" + seconds : seconds);
+            countDown.innerText = minSec;
+            if (totalTime <= 0) {
+                clearInterval(interval);
+                next();
+
+
+            }
+        }
+        function start() {
+            clearInterval(interval);
+            totalTime = 60;
+            interval = setInterval(move, 1000);
+        }
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
