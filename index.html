@@ -281,7 +281,11 @@
         })
         let resultPaper = document.querySelector(".scoreDisplay");
         function result() {
-            let answer = (score / 5) * 100;
+            let total = 5;
+            let answer = (score / total) * 100;
+            if (answer >= 100) {
+                answer = 100;
+            }
             resultPaper.innerText = answer + "%";
             if (answer >= 40) {
                 document.querySelector(".commend").innerText = "You passed the exam!";
