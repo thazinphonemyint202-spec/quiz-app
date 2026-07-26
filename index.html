@@ -54,11 +54,13 @@
         }
 
         .next {
+            width: 100%;
             width: 300px;
             height: 50px;
             background-color: rgb(39, 136, 178);
             border-radius: 5px;
-            margin: 100px 400px;
+            margin: 50px auto;
+            display: block;
         }
 
         .next:hover {
@@ -69,18 +71,10 @@
             display: block;
         }
 
-        #q2 {
-            display: none;
-        }
-
-        #q3 {
-            display: none;
-        }
-
-        #q4 {
-            display: none;
-        }
-
+        #q2,
+        #q2,
+        #q3,
+        #q4,
         #q5 {
             display: none;
         }
@@ -112,10 +106,10 @@
         .circle {
             width: 200px;
             height: 200px;
-            border-radius: 200px;
+            border-radius: 50%;
             border: 10px solid navy;
             background-color: aqua;
-            margin-left: 40%;
+            margin: 20px auto;
 
         }
 
@@ -134,6 +128,16 @@
         .commend {
             color: #9f2121;
             margin-left: 40%;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 15px;
+            }
+
+            b {
+                font-size: 20px;
+            }
         }
     </style>
 
@@ -158,12 +162,11 @@
             <ul class="list-group">
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5"
                     data-result="true">
-                    <label><input class="mt-0 me-2" type="radio" name="answer">(A)Atalantic
-                        Ocean</label></button>
+                    (A)Atalantic Ocean</button>
                 <button class="btn btn-primary d-flex align-items-center flex-nowrap py-2 mb-3 answer-button">
-                    <label><input class="mt-0 me-2" type="radio" name="answer">(B)Indian Ocean</label></button>
+                    (B)Indian Ocean</button>
                 <button class="btn btn-primary  d-flex align-items-center flex-nowrap py-2 mb-5 answer-button">
-                    <label><input class="mt-0 me-2" type="radio" name="answer">(C)Pacific Ocean</label></button>
+                    (C)Pacific Ocean</button>
             </ul>
             <button class="next border-0" onclick="next()">Next -></button>
         </div>
@@ -173,12 +176,12 @@
             <p class="mb-2"><b>Which Planet is known as the "Red Planet"?</b></p>
             <ul class="list-group">
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5">
-                    <label><input class="mt-0 me-2" type="radio" name="answer2">(A)Venus</label></button>
+                    (A)Venus</button>
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3"
                     data-result="true">
-                    <label><input class="mt-0 me-2" type="radio" name="answer2">(B)Mars</label></button>
+                    (B)Mars</button>
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-5">
-                    <label><input class="mt-0 me-2" type="radio" name="answer2">(C)Jupiter</label></button>
+                    (C)Jupiter</button>
             </ul>
             <button class="next border-0" onclick="next()">Next -></button>
         </div>
@@ -188,12 +191,12 @@
             <p class="mb-2"><b>What is the name of the tallest animal in the world?</b></p>
             <ul class="list-group">
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5">
-                    <label><input class="mt-0 me-2" type="radio" name="answer3">(A)Elephant</label></button>
+                    (A)Elephant</button>
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3"
                     data-result="true">
-                    <label><input class="mt-0 me-2" type="radio" name="answer3">(B)Giraffe</label></button>
+                    (B)Giraffe</button>
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-5">
-                    <label><input class="mt-0 me-2" type="radio" name="answer3">(C)Camel</label></button>
+                    (C)Camel</button>
             </ul>
             <button class="next border-0" onclick="next()">Next -></button>
         </div>
@@ -202,13 +205,13 @@
             <p>Question 4 of 5</p>
             <p class="mb-2"><b>How many color are there in a rainbow?</b></p>
             <ul class="list-group">
-                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5">
-                    <label><input class="mt-0 me-2" type="radio" name="answer4">(A)5</label></button>
+                <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5">(A)5
+                </button>
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3">
-                    <label><input class="mt-0 me-2" type="radio" name="answer4">(B)6</label></button>
+                    (B)6</button>
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-5"
                     data-result="true">
-                    <label><input class="mt-0 me-2" type="radio" name="answer4">(C)7</label></button>
+                    (C)7</button>
             </ul>
             <button class="next border-0" onclick="next()">Next -></button>
         </div>
@@ -219,48 +222,68 @@
             <ul class="list-group">
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-3 mt-5"
                     data-result="true">
-                    <label><input class="mt-0 me-2" type="radio" name="answer5">(A)Madrin Chinese</label></button>
-                <button class="btn btn-primary  answer-button d-flex align-items-center flex-nowrap py-2 mb-3">
-                    <label><input class="mt-0 me-2" type="radio" name="answer5">(B)Spanish</label></button>
+                    (A)Madrin Chinese</button>
+                <button
+                    class="btn btn-primary  answer-button d-flex align-items-center flex-nowrap py-2 mb-3">(B)Spanish
+                </button>
                 <button class="btn btn-primary answer-button d-flex align-items-center flex-nowrap py-2 mb-5">
-                    <label><input class="mt-0 me-2" type="radio" name="answer5">(C)English</label></button>
+                    (C)English</button>
             </ul>
             <button class="next border-0" onclick="next()">Next -></button>
         </div>
     </div>
     </div>
 
-    <div class="result-box container">
-        <img src="photo.png" alt="">
+    <div class=" result-box container">
+
         <h1 id="result-tittle">Congratulations!</h1>
         <div class="line"></div>
-        <p class="phrase mt-4">You've finished the challenge!<br> Your final score is ready below. <br><br> Your quiz
+        <p class="phrase mt-4">You've finished the challenge!<br> Your final score is ready below. <br><br> Your
+            quiz
             score is:</p>
         <div class="circle mt-4">
             <div class="scoreDisplay"></div>
         </div>
         <p class="commend mt-4"></p>
         <button class=" btn btn-success mt-5 end">Finish</button>
+
     </div>
     <script>
 
-
         var q = 1;
         function next() {
-            document.querySelector("#q" + q).style.display = "none";
-            q++;
-            if (q < 6)
+            if (q < 5) {
+                document.querySelector("#q" + q).style.display = "none";
+                q++;
                 document.querySelector("#q" + q).style.display = "block";
-            countDown.innerText = "01:00";
-            start();
-            if (q > 5)
-                document.querySelector(".question-box").style.display = "none";
-            document.querySelector(".result-box").style.display = "block";
+                countDown.innerText = "01:00";
+                start();
+            } else {
 
-            result();
+                document.querySelector('.question-box').style.display = "none";
+                let resultBox = document.querySelector('.result-box');
+                resultBox.setAttribute("style", "display: block !important");
+                if (typeof result === "function") {
+                    result();
+                }
 
-
+            }
         }
+        let resultPaper = document.querySelector(".scoreDisplay");
+        function result() {
+            let total = 5;
+            let answer = (score / total) * 100;
+            if (answer >= 100) {
+                answer = 100;
+            }
+            resultPaper.innerText = answer + "%";
+            if (answer >= 40) {
+                document.querySelector(".commend").innerText = "You passed the exam!";
+            } else {
+                document.querySelector(".commend").innerText = "You failed the exam!!";
+            }
+        }
+
         let score = 0;
         let buttons = document.querySelectorAll('.answer-button');
         buttons.forEach(btn => {
@@ -276,23 +299,10 @@
                 let allBtn = parent.querySelectorAll(".answer-button");
                 allBtn.forEach(oneBtn => {
                     oneBtn.disabled = true;
-                })
-            })
-        })
-        let resultPaper = document.querySelector(".scoreDisplay");
-        function result() {
-            let total = 5;
-            let answer = (score / total) * 100;
-            if (answer >= 100) {
-                answer = 100;
-            }
-            resultPaper.innerText = answer + "%";
-            if (answer >= 40) {
-                document.querySelector(".commend").innerText = "You passed the exam!";
-            } else {
-                document.querySelector(".commend").innerText = "You failed the exam!!";
-            }
-        }
+                });
+
+            });
+        });
 
 
         let currentProgress = 0;
